@@ -90,15 +90,21 @@ useEffect(() => {
   return () => clearTimeout(bootTimer);
 }, []);
 useEffect(() => {
-  fetch("http://localhost:5000/api/dinosaurs")
-    .then((res) => res.json())
+  console.log("Fetch useEffect started");
+
+  fetch("https://dinodex.onrender.com/api/dinosaurs")
+    .then((res) => {
+      console.log("Response received:", res.status);
+      return res.json();
+    })
     .then((data) => {
-  setDinos(data);
-  setSelectedDino(data[0]);
-  setLoading(false);
-})
+      console.log("Loaded", data.length, "dinosaurs");
+      setDinos(data);
+      setSelectedDino(data[0]);
+      setLoading(false);
+    })
     .catch((err) => {
-      console.error("Error fetching dinosaurs:", err);
+      console.error("Fetch failed:", err);
       setLoading(false);
     });
 }, []);
@@ -567,7 +573,7 @@ if (loading || !selectedDino) {
     }}
     className="w-8 h-7 border-2 border-[#6b421d] bg-[#8a5a2b] text-black font-bold"
   >
-    ×
+    
   </button>
 </div>
             </div>
